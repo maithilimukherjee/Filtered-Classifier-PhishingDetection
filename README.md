@@ -1,6 +1,6 @@
 # Filtered-Classifier Phishing Detection
 
-A Python implementation of FilteredClassifier-style phishing website detection using scikit-learn pipelines. The project evaluates three configurations on the UCI Phishing Websites Dataset (dataset ID 327) and compares a pass-through filter and top-15 mutual-information feature selection with J48-style decision trees and a random forest.
+A Python implementation of FilteredClassifier-style phishing website detection using scikit-learn pipelines. The project evaluates three configurations on the UCI Phishing Websites Dataset (dataset[...]
 
 ## Models
 
@@ -11,6 +11,30 @@ A Python implementation of FilteredClassifier-style phishing website detection u
 | `FC_InfoGain15_RF` | Mutual-information feature selection (`k=15`) | Random forest (100 trees) |
 
 The implementation treats the original UCI target values as binary classes: `-1` is mapped to phishing (`0`) and `1` is mapped to legitimate (`1`).
+
+## Features
+
+The UCI Phishing Websites Dataset provides 30 URL, domain, and webpage features. The `FC_InfoGain15_J48` and `FC_InfoGain15_RF` pipelines select the following 15 features:
+
+1. `sslfinal_state`
+2. `url_of_anchor`
+3. `prefix_suffix`
+4. `having_sub_domain`
+5. `web_traffic`
+6. `links_in_tags`
+7. `request_url`
+8. `sfh`
+9. `domain_registration_length`
+10. `age_of_domain`
+11. `google_index`
+12. `page_rank`
+13. `having_ip_address`
+14. `dnsrecord`
+15. `statistical_report`
+
+The remaining 15 source features are `links_pointing_to_page`, `shortining_service`, `url_length`, `having_at_symbol`, `abnormal_url`, `on_mouseover`, `port`, `https_token`, `double_slash_redirecting`, `redirect`, `submitting_to_email`, `rightclick`, `popupwindow`, `favicon`, and `iframe`.
+
+The full ranked feature list and Information Gain scores are available in [`results/infogain_feature_ranking.csv`](results/infogain_feature_ranking.csv).
 
 ## Results
 

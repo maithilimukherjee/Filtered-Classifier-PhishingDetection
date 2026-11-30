@@ -1,0 +1,9 @@
+Model,Test_Accuracy (%),Test_Precision (%),Test_Recall (%),Test_F1 (%),Test_MCC,Test_Latency (s)
+FC_Default_J48,94.8,95.07,95.61,95.34,0.8946,0.004
+FC_InfoGain50_J48,94.35,94.38,95.53,94.95,0.8854,0.0049
+FC_InfoGain50_RF,96.97,96.71,97.89,97.3,0.9386,0.0681
+FC_Full45_RF,97.56,97.19,98.46,97.82,0.9505,0.0684
+[Ref] Alazaidah et al. (2024) - WEKA FilteredClassifier / J48,90.76,,,,0.834,
+[Ref] Alazaidah et al. (2024) - InfoGain (15 feat) + RF,96.58,,,,,
+[Ref] Shahrivari et al. (2020) - Random Forest (30 feat),97.27,,,,,0.0219
+[Ref] Shahrivari et al. (2020) - XGBoost (30 feat),98.32,98.72,98.1,97.68,,0.0062
